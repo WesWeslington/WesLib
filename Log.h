@@ -5,8 +5,7 @@ namespace Wes
 {
 
 #define Log(message) \
-    printf(message); \
-    printf("\n");
+    printf("%s\n", message);                       \
     
 #define Err(message) \
     perror(message); \

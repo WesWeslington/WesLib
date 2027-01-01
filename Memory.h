@@ -16,10 +16,10 @@ namespace Wes
         
         UniquePtr(const UniquePtr&) = delete;
         UniquePtr& operator=(const UniquePtr&) = delete;
-        UniquePtr(const UniquePtr&& Other)
+        UniquePtr(UniquePtr&& Other)
         {
-            Other.Ptr = Ptr;
-            Ptr = nullptr;
+            Ptr = Other.Ptr;
+            Other.Ptr = nullptr;
         }
                 
         const T& operator*()
