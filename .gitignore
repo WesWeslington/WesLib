@@ -34,3 +34,4 @@
 # Build output from the Makefile
 /main
 *.dSYM/
+/test_runner

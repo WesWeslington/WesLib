@@ -11,4 +11,8 @@ clean:
 	rm -f main
 	rm -rf main.dSYM
 
-.PHONY: run clean
+.PHONY: run clean test
+
+test: Tests/*.cpp Tests/*.h *.h
+	$(CXX) $(CXXFLAGS) Tests/TestRunner.cpp -o test_runner
+	./test_runner

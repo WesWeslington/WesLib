@@ -14,11 +14,31 @@ public:
     
     DynamicArray(){}
 
+    // Copy (without this, two copies would delete[] the same Data)
+    DynamicArray(const DynamicArray& Other)
+    {
+        *this = Other;
+    }
+
+    DynamicArray& operator=(const DynamicArray& Other)
+    {
+        if(this == &Other){ return *this; }
+
+        CurrentSize = 0;
+        for(const T& Element : Other)
+        {
+            PushBack(Element);
+        }
+
+        return *this;
+    }
+
     ~DynamicArray()
     {
         delete[] Data;
     }
 
+    // Assignment
     template <size_t N>
         DynamicArray& operator=(const T (&Other)[N])
     {           
@@ -39,6 +59,7 @@ public:
         return *this;
     }
 
+    // Get by index
     T& operator[](size_t Index)
     {
         return Data[Index];
@@ -49,6 +70,27 @@ public:
         return Data[Index];
     }
 
+    // Iteration
+    T* begin()
+    {
+        return Data;
+    }
+
+    T* end()
+    {
+        return Data + CurrentSize;
+    }
+
+    const T* begin() const
+    {
+        return Data;
+    }
+
+    const T* end() const
+    {
+        return Data + CurrentSize;
+    }
+        
     void PushBack(const T Value)
     {
         if(CurrentCapacity <= CurrentSize)

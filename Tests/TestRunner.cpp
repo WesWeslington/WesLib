@@ -1,11 +1,17 @@
-
-
-// Pre-requisites to adding tests: Dynamic arrays, Strings, Test Framework
-// Format: TestSuite, TestName
-
+#include "TestRunner.h"
+#include "MemoryTestSuite.h"
+#include "DynamicArrayTestSuite.h"
+#include "StringTestSuite.h"
 
 int main()
 {
-    int Result = 0;
+    using namespace Wes;
+    TestRunner Runner;
+
+    Runner.Add(MemorySuite());
+    Runner.Add(DynamicArraySuite());
+    Runner.Add(StringSuite());
+    
+    int Result = Runner.Run();
     return Result;
 }
